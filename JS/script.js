@@ -1,83 +1,62 @@
-let transactions = JSON.parse(localStorage.getItem('transactions')) || [];
+let transactions = [];
 
-const container = document.getElementById('transactionsContainer');
-const totalIncomeEl = document.getElementById('totalIncome');
-const totalExpenseEl = document.getElementById('totalExpense');
-const netBalanceEl = document.getElementById('netBalance');
+function addTransaction() {
+  let desc = document.getElementById("desc").value;
+  let amount = document.getElementById("amount").value;
+  let type = document.getElementById("type").value;
+  let category = document.getElementById("category").value;
+  let error = document.getElementById("error");
 
-function addTransaction(e) {
-    e.preventDefault();
-    const date = document.getElementById('date').value;
-    const description = document.getElementById('description').value;
-    const amount = parseFloat(document.getElementById('amount').value);
-    const category = document.getElementById('category').value;
-    const type = document.getElementById('type').value;
+  if (desc == "" || amount == "") {
+    error.innerText = "Please fill all fields";
+    return;
+  }
 
-    if(!date || !description || !amount || !category || !type) {
-        alert('Please fill all fields correctly!');
-        return;
+  error.innerText = "";
+
+  let obj = {
+    desc: desc,
+    amount: Number(amount),
+    type: type,
+    category: category
+  };
+
+  transactions.push(obj);
+  showTransactions();
+}
+
+function showTransactions() {
+  let list = document.getElementById("list");
+  list.innerHTML = "";
+
+  let income = 0;
+  let expense = 0;
+
+  for (let i = 0; i < transactions.length; i++) {
+
+    let li = document.createElement("li");
+    li.innerHTML = `
+      ${transactions[i].desc} 
+      (${transactions[i].category}) 
+      - ₹${transactions[i].amount}
+      <button onclick="deleteTransaction(${i})">X</button>
+    `;
+
+    list.appendChild(li);
+
+    if (transactions[i].type == "income") {
+      income += transactions[i].amount;
+    } else {
+      expense += transactions[i].amount;
     }
+  }
 
-    const transaction = {date, description, amount, category, type};
-    transactions.push(transaction);
-    localStorage.setItem('transactions', JSON.stringify(transactions));
-    renderTransactions();
-    clearForm();
+  document.getElementById("income").innerText = income;
+  document.getElementById("expense").innerText = expense;
+  document.getElementById("balance").innerText = income - expense;
 }
 
-function renderTransactions() {
-    container.innerHTML = '';
-    let totalIncome = 0;
-    let totalExpense = 0;
-
-    transactions.forEach((tr, index) => {
-        const card = document.createElement('div');
-        card.className = 'transaction-card';
-
-        card.innerHTML = `
-            <div class="info">
-                <div>${tr.date} | ${tr.category}</div>
-                <div>${tr.description}</div>
-                <div class="${tr.type === 'Income' ? 'income' : 'expense'}">
-                    ₹${tr.amount} (${tr.type})
-                </div>
-            </div>
-            <button onclick="deleteTransaction(${index}, this)">Delete</button>
-        `;
-
-        container.appendChild(card);
-
-        if(tr.type === 'Income') totalIncome += tr.amount;
-        else totalExpense += tr.amount;
-    });
-
-    totalIncomeEl.textContent = totalIncome;
-    totalExpenseEl.textContent = totalExpense;
-    const netIncome = totalIncome - totalExpense;
-    netBalanceEl.textContent = netIncome;
-
-    netBalanceEl.classList.remove('positive','negative');
-    if(netIncome >= 0) netBalanceEl.classList.add('positive');
-    else netBalanceEl.classList.add('negative');
+function deleteTransaction(index) {
+  transactions.splice(index, 1);
+  showTransactions();
 }
-
-function deleteTransaction(index, btn) {
-    const card = btn.parentElement;
-    card.classList.add('deleting');
-    setTimeout(() => {
-        transactions.splice(index, 1);
-        localStorage.setItem('transactions', JSON.stringify(transactions));
-        renderTransactions();
-    }, 300);
-}
-
-function clearForm() {
-    document.getElementById('date').value = '';
-    document.getElementById('description').value = '';
-    document.getElementById('amount').value = '';
-    document.getElementById('category').value = '';
-    document.getElementById('type').value = '';
-}
-
-document.getElementById('addBtn').addEventListener('click', addTransaction);
-renderTransactions();

@@ -1,49 +1,62 @@
-# expense-tracker
+# Expense Tracker Web Application
 
-## Project Title
-Expense Tracker Web Application
+## 📌 Project Description
+This is a simple Expense Tracker web application created using HTML, CSS, and JavaScript.
+The purpose of this project is to help users track their income and expenses and understand
+their daily spending habits.
 
-## Objective
-To design and develop a simple and user-friendly web application that helps users track income and expenses efficiently.
+This project is developed as part of the Frontend Development Internship at Unified Mentor.
 
-## Technologies Used
-- HTML
-- CSS
-- JavaScript
-- LocalStorage (for data persistence)
+## 🛠️ Technologies Used
+- HTML – for structure
+- CSS – for styling and responsiveness
+- JavaScript – for functionality and calculations
 
-## Project Description
-This project is a simple web application that helps users manage their finances. Users can add income and expense transactions, categorize them, and view total income, total expenses, and net balance. The application stores data in the browser using LocalStorage so that transactions are not lost after page reload.
-
-## Features
+## ✨ Features
 - Add income and expense transactions
-- Categorize transactions (Food, Transport, Entertainment, Others)
+- Select category for each transaction
+- Display total income, total expenses, and balance
 - Delete transactions
-- View total income, total expenses, and net balance
-- Color-coded transactions (green for income, red for expense)
-- Responsive design (works on mobile, tablet, and desktop)
-- Data persistence using LocalStorage
-- Smooth hover effects and basic animations
+- Responsive design for mobile and desktop
+- Basic input validation
 
-## How to Use
-1. Open `index.html` in a web browser.
-2. Enter the following details:
-   - Date
-   - Description
-   - Amount
-   - Category
-   - Transaction Type (Income or Expense)
-3. Click on **Add Transaction**.
-4. The transaction will be displayed in the transaction list.
-5. Use the **Delete** button to remove any transaction.
-6. Totals and net balance update automatically.
+## 📱 Responsiveness
+The application is mobile-friendly and works properly on:
+- Mobile phones
+- Tablets
+- Desktop screens
 
-## Code Structure
-- `index.html` → Contains the structure of the web application.
-- `style.css` → Contains styling and responsive design.
-- `script.js` → Contains application logic, calculations, and LocalStorage handling.
+Media queries and flexible layouts are used to ensure responsiveness.
 
-## Notes
-- This project is beginner-friendly and easy to understand.
-- All transactions are stored using browser LocalStorage.
-- This project is developed independently and not copied.
+## ▶️ How to Use
+1. Open the `index.html` file in a web browser
+2. Enter description and amount
+3. Select transaction type (Income / Expense)
+4. Select category
+5. Click on **Add** button
+6. View transaction history and balance
+7. Use delete button to remove any transaction
+
+## 📂 Project Structure
+   expense-tracker/ 
+      ├── index.html
+      ├── CSS/  
+          └── style.css 
+      ├──JS/ 
+          └── script.js
+
+## 🧠 How It Works (Code Explanation)
+- JavaScript stores transactions in an array
+- Each transaction contains description, amount, type, and category
+- Total income and expenses are calculated using loops
+- DOM manipulation is used to update the UI dynamically
+
+## 🚀 Future Improvements
+- Save data using localStorage
+- Add edit transaction feature
+- Add charts for expense analysis
+
+## 👩‍💻 Author
+**Mani Sharma**  
+Frontend Development Intern  
+Unified Mentor
